@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://zentra-docconvert.onrender.com/:path*",
+      "permanent": false
+    }
+  ]
+}
