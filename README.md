@@ -36,21 +36,22 @@ Create a Telegram bot with BotFather, obtain its token, and set `TELEGRAM_BOT_TO
 3. Render អាន `render.yaml` ហើយ build តាម `Dockerfile`។ Docker image ដំឡើង LibreOffice និង Gunicorn ដើម្បីដំណើរការ Flask app។
 4. ពេល Render សួរ `ACCESS_PASSWORD` សូមបង្កើត password ខ្លាំងមួយ។ កម្មវិធីប្រើ HTTP Basic Authentication ដើម្បីមិនឱ្យអ្នកមិនមាន password ប្រើ service។
 
-### ដំណាក់កាលទី 3៖ រក្សាទុកឯកសារឱ្យជាប់
+### ដំណាក់កាលទី 3៖ ដាក់ដំណើរការលើ Free plan
 
-`render.yaml` ភ្ជាប់ persistent disk ទំហំ 1 GB នៅ `/var/data`។ SQLite, uploads និង outputs រក្សាទុកនៅលើ disk នេះ។ Disk គឺជាសេវាបង់ប្រាក់របស់ Render ហើយ service មាន disk អាចប្រើបានតែមួយ instance។
+Blueprint បច្ចុប្បន្នកំណត់ `plan: free` និងមិនភ្ជាប់ disk។ SQLite, uploads និង outputs រក្សាទុកក្នុង filesystem បណ្ដោះអាសន្នរបស់ service។ វាឥតគិតថ្លៃ ប៉ុន្តែឯកសារ និងប្រវត្តិអាចបាត់ពេល service restart, deploy ឬ spin down។ Free service អាច sleep ក្រោយ 15 នាទីគ្មាន traffic ហើយត្រូវការពេល wake មុនបង្ហាញ app ម្ដងទៀត។
 
 ### ដំណាក់កាលទី 4៖ ប្រើ app
 
-ក្រោយ deploy ជោគជ័យ បើក URL `onrender.com` ដែល Render ផ្ដល់ឱ្យ។ Browser នឹងសួរ username និង password; បញ្ចូល username ណាមួយ និង `ACCESS_PASSWORD` ដែលបានកំណត់។ ឯកសារដែលបាន upload និងប្រវត្តិ conversion នឹងត្រូវលុបចេញក្រោយ 24 ម៉ោង។
+ក្រោយ deploy ជោគជ័យ បើក URL `onrender.com` ដែល Render ផ្ដល់ឱ្យ។ Browser នឹងសួរ username និង password; បញ្ចូល username ណាមួយ និង `ACCESS_PASSWORD` ដែលបានកំណត់។
 
 ### ចំណាំអំពីឯកជនភាព
 
-ពេលដំណើរការលើ Render ឯកសារត្រូវបានផ្ញើទៅ server ដើម្បីបម្លែង។ កុំ upload ឯកសារសម្ងាត់ខ្លាំង ប្រសិនបើអ្នកមិនទាន់បានពិនិត្យគោលការណ៍ឯកជនភាព និងការគ្រប់គ្រង server របស់អ្នក។ ការលុបរៀងរាល់ 24 ម៉ោងធ្វើឡើងពេលមាន request ថ្មី។
+ពេលដំណើរការលើ Render ឯកសារត្រូវបានផ្ញើទៅ server ដើម្បីបម្លែង។ លើ Free plan ឯកសារអាចបាត់មុន 24 ម៉ោង ព្រោះ filesystem មិនរក្សាទុកឆ្លងកាត់ restart ឬ spin down។ កុំ upload ឯកសារសម្ងាត់ខ្លាំង។
 
 ## កំណត់ចំណាំ
 
 - Flask app មានការការពារ password សម្រាប់ hosted mode (`APP_MODE=hosted`)។ Render Blueprint ស្នើឱ្យកំណត់ `ACCESS_PASSWORD` ពេលបង្កើត service។
 - HTTP health check ប្រើ `/health`។
-- Render free filesystem ជាបណ្ដោះអាសន្ន; ដូច្នេះ Blueprint នេះប្រើ persistent disk លើ paid plan ដើម្បីរក្សា SQLite និងឯកសារ។
+- Free service មាន RAM 512 MB និង allowance 750 instance-hours ក្នុងមួយ workspace ក្នុងមួយខែ។ LibreOffice អាចអស់ RAM ពេលបម្លែងឯកសារធំៗ; សាកល្បងតែឯកសារតូចៗ។
+- Free service សម្រាប់សាកល្បង/hobby; វាអាច restart ហើយទិន្នន័យអាចបាត់។ Persistent disk ត្រូវការ paid compute plan។
 - Telegram អាចបើកដោយកំណត់ `TELEGRAM_BOT_TOKEN` និង `TELEGRAM_CHAT_ID` ជា environment variables លើ Render។

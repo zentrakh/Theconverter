@@ -2,19 +2,17 @@ services:
   - type: web
     name: zentra-docconvert
     runtime: docker
-    plan: starter
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
       - key: APP_MODE
         value: hosted
       - key: DATA_DIR
-        value: /var/data
+        value: /tmp/zentra-data
+      - key: STORAGE_MODE
+        value: ephemeral
       - key: SECRET_KEY
         generateValue: true
       - key: ACCESS_PASSWORD
         sync: false
-    disk:
-      name: zentra-docconvert-data
-      mountPath: /var/data
-      sizeGB: 1

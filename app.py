@@ -187,7 +187,11 @@ def process_upload(file, kind, dpi, fmt, folder):
 
 @app.get("/")
 def home():
-    return render_template("index.html", hosted=os.environ.get("APP_MODE") == "hosted")
+    return render_template(
+        "index.html",
+        hosted=os.environ.get("APP_MODE") == "hosted",
+        ephemeral=os.environ.get("STORAGE_MODE") == "ephemeral",
+    )
 
 
 @app.get("/health")
