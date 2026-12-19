@@ -36,6 +36,9 @@ _last_cleanup = 0.0
 
 @app.before_request
 def protect_hosted_app():
+    # Render's health probes must succeed without browser credentials.
+    if request.path == "/health":
+        return None
     if os.environ.get("APP_MODE") != "hosted":
         return None
     if not ACCESS_PASSWORD:
