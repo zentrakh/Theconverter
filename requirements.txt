@@ -1,0 +1,5 @@
+Flask>=3.0
+PyMuPDF>=1.24
+Pillow>=10.0
+pywin32>=306; platform_system == "Windows"
+gunicorn>=23.0; platform_system != "Windows"
